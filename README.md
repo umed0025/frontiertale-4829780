@@ -74,5 +74,5 @@ Steam のライブラリでゲームを右クリックし、「プロパティ�
 
 | 場所 | 内容 |
 | --- | --- |
-| `translation/` | 改訳した訳文（`ja-JP.overrides.json`）、用語集、訳文を検査するスクリプト。改訳の作業手順は [translation/README.md](translation/README.md) |
+| `translation/` | 改訳した訳文（`ja-JP.overrides.json`）、言語ファイルにキーが無い文字の訳（`ja-JP.hardcoded.json`）、用語集、訳文を検査するスクリプト。改訳の作業手順は [translation/README.md](translation/README.md) |
 | `mod/` | MOD のソースコード、フォント、表紙、`manifest.json`。ビルドと Workshop への公開の手順は [mod/README.md](mod/README.md) |

@@ -13,10 +13,12 @@ namespace FrontierTaleJapanese
     {
         internal const string LogPrefix = "[FrontierTaleJapanese] ";
         private const string OverridesFile = "ja_JP.overrides.json";
+        private const string HardcodedFile = "ja_JP.hardcoded.json";
         private const uint TranslatedBuild = 27112553;
 
         private readonly Action<GameLanguage> onLanguageChanged;
         private TextOverrides texts;
+        private HardcodedTexts hardcoded;
         private FontReplacer fonts;
         private bool renotifyPending;
         private bool renotifying;
@@ -40,6 +42,14 @@ namespace FrontierTaleJapanese
             }
             try
             {
+                hardcoded = new HardcodedTexts(Path.Combine(context.Folder, HardcodedFile));
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError(LogPrefix + "画面の文字の訳を読み込めませんでした: " + ex);
+            }
+            try
+            {
                 fonts = new FontReplacer(Path.Combine(Application.persistentDataPath, "ModData", "umed0025.frontiertale-japanese"));
             }
             catch (Exception ex)
@@ -52,6 +62,15 @@ namespace FrontierTaleJapanese
         public override void OnFrame()
         {
             fonts?.OnFrame();
+            try
+            {
+                hardcoded?.OnFrame();
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError(LogPrefix + "画面の文字を置き換えられませんでした: " + ex);
+                hardcoded = null;
+            }
             if (renotifyPending)
             {
                 // ゲームの画面は、この MOD より先に言語切り替えの通知を受けて古い訳文で描き直している。
@@ -74,6 +93,7 @@ namespace FrontierTaleJapanese
         {
             EventManager.RemoveNotify(EnumConfig.EventNotify.LocalizationLanguageChanged, onLanguageChanged);
             fonts?.Restore();
+            hardcoded?.Restore();
         }
 
         private void OnLanguageChanged(GameLanguage language)
@@ -102,6 +122,17 @@ namespace FrontierTaleJapanese
                 catch (Exception ex)
                 {
                     Debug.LogError(LogPrefix + "訳文を差し替えられませんでした: " + ex);
+                }
+            }
+            if (hardcoded != null)
+            {
+                try
+                {
+                    hardcoded.SetActive(japanese);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError(LogPrefix + "画面の文字を置き換えられませんでした: " + ex);
                 }
             }
             if (fonts != null)
