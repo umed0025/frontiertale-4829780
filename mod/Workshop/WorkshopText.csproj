@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>WorkshopText</AssemblyName>
+    <RootNamespace>FrontierTaleJapanese.Workshop</RootNamespace>
+    <Managed>$(GameDir)/FrontierTale_Data/Managed</Managed>
+    <Plugins>$(GameDir)/FrontierTale_Data/Plugins/x86_64</Plugins>
+  </PropertyGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Managed)/com.rlabrecque.steamworks.net.dll')" Text="GameDir にゲームのフォルダを指定してください（例: -p:GameDir=D:/SteamLibrary/steamapps/common/FrontierTale）。" />
+  </Target>
+
+  <ItemGroup>
+    <!-- ゲームに入っている Steamworks.NET と steam_api64.dll を使う。 -->
+    <Reference Include="$(Managed)/com.rlabrecque.steamworks.net.dll" />
+    <None Include="$(Plugins)/steam_api64.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>
