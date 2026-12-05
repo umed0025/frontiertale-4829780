@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>FrontierTaleJapanese</AssemblyName>
+    <RootNamespace>FrontierTaleJapanese</RootNamespace>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Version>1.0.0</Version>
+    <Managed>$(GameDir)/FrontierTale_Data/Managed</Managed>
+    <RepoRoot>$(MSBuildProjectDirectory)/../..</RepoRoot>
+    <ReleaseFolder>$(MSBuildProjectDirectory)/../Release/frontiertale-japanese</ReleaseFolder>
+  </PropertyGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Managed)/FrontierTale.ModSDK.dll')" Text="GameDir にゲームのフォルダを指定してください（例: -p:GameDir=D:/SteamLibrary/steamapps/common/FrontierTale）。" />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="$(Managed)/mscorlib.dll" Private="false" />
+    <Reference Include="$(Managed)/netstandard.dll" Private="false" />
+    <Reference Include="$(Managed)/System.dll" Private="false" />
+    <Reference Include="$(Managed)/System.Core.dll" Private="false" />
+    <Reference Include="$(Managed)/Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(Managed)/com.rlabrecque.steamworks.net.dll" Private="false" />
+    <Reference Include="$(Managed)/FrontierTale.ModSDK.dll" Private="false" />
+    <Reference Include="$(Managed)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(Managed)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Managed)/UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(Managed)/UnityEngine.TextCoreFontEngineModule.dll" Private="false" />
+    <Reference Include="$(Managed)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(Managed)/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(Managed)/UnityEngine.UIModule.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- MOD に同梱できる拡張子にフォントが無いため、DLL に埋め込む。 -->
+    <EmbeddedResource Include="../Fonts/NotoSansJP-Regular.otf" LogicalName="FrontierTaleJapanese.NotoSansJP-Regular.otf" />
+    <EmbeddedResource Include="../Fonts/OFL.txt" LogicalName="FrontierTaleJapanese.OFL.txt" />
+  </ItemGroup>
+
+  <!-- Workshop に上げる形のフォルダを Release に作る。 -->
+  <Target Name="CopyMod" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath);../manifest.json;../preview.png" DestinationFolder="$(ReleaseFolder)" />
+    <Copy SourceFiles="$(RepoRoot)/translation/ja-JP.overrides.json" DestinationFiles="$(ReleaseFolder)/ja_JP.overrides.json" />
+    <Copy SourceFiles="../Fonts/OFL.txt" DestinationFiles="$(ReleaseFolder)/OFL-NotoSansJP.cfg" />
+  </Target>
+
+</Project>
