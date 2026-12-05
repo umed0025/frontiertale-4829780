@@ -1,10 +1,12 @@
-# フロンティア物語 日本語再翻訳
+# 改訳の作業手順
 
-Steam App ID 4829780、ビルド ID 27112553 用。簡体字中国語を基準に、設定、操作案内、序盤の会話とクエストを中心に改訳した。修正箇所は `ja-JP.overrides.json`。
+パッチの使い方は [リポジトリの README](../README.md) にある。ここには、パッチを自分で生成する人と改訳を続ける人向けの手順を書く。
+
+Steam App ID 4829780、ビルド ID 27112553 用。簡体字中国語を基準に、全キーを見直した。修正箇所は `ja-JP.overrides.json`。
 
 ## 生成
 
-リポジトリのルートで PowerShell 7 を使う。
+リポジトリのルートで PowerShell 7 を使う（Windows PowerShell 5.1 では動かない）。
 
 ```powershell
 ./translation/Build-JapanesePatch.ps1
@@ -27,9 +29,4 @@ Steam App ID 4829780、ビルド ID 27112553 用。簡体字中国語を基準�
 
 ## 導入と復元
 
-1. ゲームを終了する。
-2. Steam のゲームフォルダで `FrontierTale_Data/StreamingAssets/Localization/ja_JP.json` を `.codex-local/artifacts/27112553/official-ja_JP.json` にバックアップする（済んでいれば不要）。
-3. 同じ場所へ、生成した `ja_JP.json` をコピーする。
-4. Steam から起動し、ゲーム内の「設定」で言語が「日本語」になっていることを確認する。
-
-元に戻すときはゲームを終了し、バックアップした `ja_JP.json` を手順2の場所にコピーする。Steamでゲームを更新した場合は、更新後の言語ファイルに合わせて差分を見直す。
+手順は [リポジトリの README](../README.md) の「適用方法」と「元に戻す」を参照。パッチを導入する前に、公式の `ja_JP.json` を `.codex-local/artifacts/27112553/official-ja_JP.json` にバックアップしておく。
