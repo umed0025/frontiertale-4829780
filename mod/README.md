@@ -8,7 +8,7 @@ MOD の形式（`manifest.json` の項目、同梱できるファイル、公開
 
 | 場所 | 内容 |
 | --- | --- |
-| `manifest.json` | MOD の情報。`files` に、DLL と一緒に配るファイルを書く |
+| `manifest.json` | MOD の情報。`files` に、DLL と一緒に配るファイルを書く。`workshop` に、作品ページの言語ごとの題名と説明を書く |
 | `preview.png` | Workshop とゲームの MOD 画面に出す表紙 |
 | `Fonts/` | Noto Sans JP（`NotoSansJP-Regular.otf`）とライセンス文（`OFL.txt`） |
 | `Source/JapaneseMod.cs` | 入口。言語が日本語の時だけ、訳文とフォントを差し替える |
@@ -16,6 +16,7 @@ MOD の形式（`manifest.json` の項目、同梱できるファイル、公開
 | `Source/HardcodedTexts.cs` | 言語ファイルにキーが無く、画面に簡体字中国語のまま出る文字を、表示中に日本語へ書き換える |
 | `Source/FontReplacer.cs` | Microsoft YaHei のフォント資産から日本語の文字を外し、Noto Sans JP で表示させる |
 | `Source/FontCoverage.cs` | フォントに入っている文字の一覧を読む |
+| `Workshop/` | 作品ページの題名と説明を、`manifest.json` の `workshop` に合わせて言語ごとに読み書きするツール（`WorkshopText`） |
 | `Release/`（生成物） | ビルドで作る、Workshop に上げる形のフォルダ。Git では管理しない |
 
 訳文の元は `translation/` にあり、ビルドの時に次の名前で `Release` にコピーします。
@@ -69,3 +70,22 @@ dotnet build mod/Source/FrontierTaleJapanese.csproj -c Release "-p:GameDir=D:/St
 1. `manifest.json` と `Source/FrontierTaleJapanese.csproj` の `version` を上げる（`id` は変えない）。
 2. ビルドし、`Mods\frontiertale-japanese` を新しい `Release` の中身で置き換え、動きを確かめる。
 3. 最初に公開したアカウントと PC で、「ワークショップに公開」をもう一度押す。同じ作品が更新される。
+4. 「作品ページの題名と説明を送る」の手順で、作品ページの説明を戻す。ゲームの公開は、公開した時のゲームの言語の題名と説明を、公開画面の内容（`manifest.json` の `title` と `description`）で上書きするため。
+
+## 作品ページの題名と説明を送る
+
+作品ページの題名と説明は、言語ごとに `manifest.json` の `workshop` に書きます。ゲームは知らない項目を読み飛ばすため、MOD の動きには影響しません。
+
+- `publishedFileId`: 作品の番号。
+- `languages`: Steam の言語名（`japanese`、`english` など）ごとの `title` と `description`。`description` は BBCode を 1 行ずつ並べた配列。
+- 書いていない言語で作品ページを開いた人には、Steam が英語の説明を出す。
+
+送る時は、Steam を起動し、作品を公開したアカウントでログインしておきます。`GameDir` はビルドと同じです。
+
+```powershell
+mise exec -- dotnet run --project mod/Workshop -c Release "-p:GameDir=D:/SteamLibrary/steamapps/common/FrontierTale" -- push mod/manifest.json
+```
+
+- `push`: `workshop` の題名と説明を、言語ごとに作品ページへ送る。MOD のファイルや表紙は送らない。
+- `pull`: 作品ページの今の題名と説明を、言語ごとに `workshop` へ書き戻す。作品ページの「編集」で直した後に使う。
+- 題名と説明だけの更新は、作品ページの変更履歴に項目を足さない（1.0.1 の後に `push` した時に確認）。

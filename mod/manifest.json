@@ -12,5 +12,77 @@
     "ja_JP.overrides.json",
     "ja_JP.hardcoded.json",
     "OFL-NotoSansJP.cfg"
-  ]
+  ],
+  "workshop": {
+    "publishedFileId": "3851030079",
+    "languages": {
+      "japanese": {
+        "title": "日本語訳修正と日本語フォント（非公式）",
+        "description": [
+          "[h1]フロンティア物語 日本語訳修正と日本語フォント（非公式）[/h1]",
+          "",
+          "これは有志による非公式の MOD で、開発元（APOPHIS GAME STUDIO）・販売元（APOPHIS GAME STUDIO、NPC Entertainment）とは関係ありません。公認も受けていません。",
+          "",
+          "ゲームの言語が日本語の時に、次の2つを行います。",
+          "[list]",
+          "[*][b]日本語訳の修正[/b]：公式の日本語訳を簡体字中国語の原文と照らし合わせ、誤訳、不自然な直訳、用語やアイテム名の不一致、登場人物の話し方のずれを直した訳文に差し替えます。問題のない公式訳はそのまま使います。",
+          "[*][b]日本語フォント[/b]：かなと漢字を、中国語用のフォント（Microsoft YaHei）ではなく、日本語フォントの Noto Sans JP で表示します。",
+          "[/list]",
+          "ゲームのファイルは書き換えません。外せば元の表示に戻ります。",
+          "",
+          "[h2]導入方法[/h2]",
+          "[olist]",
+          "[*]このページで「サブスクライブ」を押します。",
+          "[*]ゲームのタイトル画面で「MOD」→「サブスクライブ済み」を開き、この MOD にチェックを入れます。",
+          "[*]ゲームを完全に終了し、もう一度起動します。",
+          "[/olist]",
+          "",
+          "[h2]外し方[/h2]",
+          "「MOD」でチェックを外し、ゲームを再起動します。",
+          "",
+          "[h2]注意事項[/h2]",
+          "[list]",
+          "[*]MOD を有効にした状態で起きた不具合や翻訳の内容について、開発元・販売元に問い合わせないでください。まず MOD を外して確かめてください。",
+          "[*]改訳と用語の検査には、生成 AI（Claude Code）を使っています。誤りに気づいた場合は、下の GitHub の Issues かこのページのコメントで知らせてください。",
+          "[*]C# のプログラム（DLL）を含む MOD です。ソースコードは GitHub で公開しています。",
+          "[*]ゲームが更新されると、新しく追加・変更された文章は公式の訳のまま、または古い訳で表示されることがあります。",
+          "[*]以前に GitHub で配っていた ja_JP.json で上書きしている場合は、Steam の「プロパティ」→「インストール済みファイル」→「ゲームファイルの整合性を確認」で公式のファイルに戻してください。",
+          "[*]再配布や有料での配布はしないでください。",
+          "[/list]",
+          "",
+          "[h2]フォントのライセンス[/h2]",
+          "Noto Sans JP は SIL Open Font License 1.1 で提供されています。ライセンス文は MOD に同梱した OFL-NotoSansJP.cfg にあります。",
+          "",
+          "[h2]ソースコード・不具合の報告[/h2]",
+          "[url=https://github.com/umed0025/frontiertale-4829780]https://github.com/umed0025/frontiertale-4829780[/url]"
+        ]
+      },
+      "english": {
+        "title": "Frontier Tale Japanese Translation Fix & Japanese Font (Unofficial)",
+        "description": [
+          "[hr][/hr]",
+          "[h1]Japanese Translation Fix & Japanese Font (Unofficial)[/h1]",
+          "",
+          "This is an unofficial fan-made mod. It is not affiliated with or endorsed by the developer (APOPHIS GAME STUDIO) or the publishers (APOPHIS GAME STUDIO, NPC Entertainment).",
+          "",
+          "This mod only takes effect when the game language is set to Japanese. It does two things:",
+          "[list]",
+          "[*][b]Translation fixes[/b]: Replaces parts of the official Japanese translation with revised text, checked against the original Simplified Chinese. It fixes mistranslations, overly literal phrasing, inconsistent terms and item names, and characters' speech styles. Official translations without issues are left as they are.",
+          "[*][b]Japanese font[/b]: Displays kana and kanji with the Japanese font Noto Sans JP instead of the Chinese font (Microsoft YaHei).",
+          "[/list]",
+          "It does not modify any game files. Disabling the mod restores the original text and font.",
+          "",
+          "[h2]Notes[/h2]",
+          "[list]",
+          "[*]Please do not contact the developer or publishers about issues that occur while this mod is enabled. Disable the mod first and check again.",
+          "[*]Generative AI (Claude Code) was used to revise the translation and to check terminology.",
+          "[*]This mod contains a C# program (DLL). The source code is available on GitHub.",
+          "[*]Noto Sans JP is licensed under the SIL Open Font License 1.1. The license text is included as OFL-NotoSansJP.cfg.",
+          "[/list]",
+          "",
+          "Source code and bug reports: [url=https://github.com/umed0025/frontiertale-4829780]https://github.com/umed0025/frontiertale-4829780[/url]"
+        ]
+      }
+    }
+  }
 }
