@@ -13,11 +13,15 @@ MOD の形式（`manifest.json` の項目、同梱できるファイル、公開
 | `Fonts/` | Noto Sans JP（`NotoSansJP-Regular.otf`）とライセンス文（`OFL.txt`） |
 | `Source/JapaneseMod.cs` | 入口。言語が日本語の時だけ、訳文とフォントを差し替える |
 | `Source/TextOverrides.cs` | ゲームが読み込んだ日本語の辞書のうち、改訳したキーの値を書き換える |
+| `Source/HardcodedTexts.cs` | 言語ファイルにキーが無く、画面に簡体字中国語のまま出る文字を、表示中に日本語へ書き換える |
 | `Source/FontReplacer.cs` | Microsoft YaHei のフォント資産から日本語の文字を外し、Noto Sans JP で表示させる |
 | `Source/FontCoverage.cs` | フォントに入っている文字の一覧を読む |
 | `Release/`（生成物） | ビルドで作る、Workshop に上げる形のフォルダ。Git では管理しない |
 
-訳文の元は `translation/ja-JP.overrides.json` です。ビルドの時に `ja_JP.overrides.json` という名前で `Release` にコピーします。
+訳文の元は `translation/` にあり、ビルドの時に次の名前で `Release` にコピーします。
+
+- `ja-JP.overrides.json` → `ja_JP.overrides.json`: 言語ファイルのキーごとの訳文。
+- `ja-JP.hardcoded.json` → `ja_JP.hardcoded.json`: 言語ファイルにキーが無い文字の、原文（簡体字中国語）と訳文の組。
 
 ゲームの MOD に同梱できるのは、DLL と、拡張子が `cfg`・`json`・`bundle`・`png`・`atlas` のファイルだけです（ゲームの `ModLoader` の検査による）。そのため、次のようにしています。
 
@@ -32,7 +36,7 @@ MOD の形式（`manifest.json` の項目、同梱できるファイル、公開
 dotnet build mod/Source/FrontierTaleJapanese.csproj -c Release "-p:GameDir=D:/SteamLibrary/steamapps/common/FrontierTale"
 ```
 
-`mod/Release/frontiertale-japanese` に、DLL、`manifest.json`、`preview.png`、`ja_JP.overrides.json`、`OFL-NotoSansJP.cfg` ができます。
+`mod/Release/frontiertale-japanese` に、DLL、`manifest.json`、`preview.png`、`ja_JP.overrides.json`、`ja_JP.hardcoded.json`、`OFL-NotoSansJP.cfg` ができます。
 
 訳文を変えた時は、ビルドの前に `translation/Build-JapanesePatch.ps1` で用語の統一を検査してください（[translation/README.md](../translation/README.md)）。
 
@@ -44,6 +48,7 @@ dotnet build mod/Source/FrontierTaleJapanese.csproj -c Release "-p:GameDir=D:/St
 4. `%USERPROFILE%\AppData\LocalLow\APOPHIS\FrontierTale\Player.log` で、`[FrontierTaleJapanese]` で始まる行を確かめる。
    - `訳文を差し替えました（N キー、ゲームに無いキー M）`: 訳文が当たった。N は `ja-JP.overrides.json` の件数と同じになり、M は 0 になる。M が 0 でない時は、ゲームの更新で無くなったキーがある。
    - `… 文字を日本語フォントに回しました`: フォントが当たった。
+   - `画面の文字を置き換えました: 原文 → 訳文`: キーの無い文字を置き換えた。その画面を開いた時に出る。
    - エラーの時は `… できませんでした` の行が出る。
 
 ## Workshop に公開する

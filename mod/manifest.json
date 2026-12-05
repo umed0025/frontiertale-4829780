@@ -5,11 +5,12 @@
   "id": "umed0025.frontiertale-japanese",
   "title": "日本語訳修正と日本語フォント（非公式）",
   "description": "言語が日本語の時、公式の日本語訳の誤訳や不自然な訳を、簡体字中国語の原文に合わせて直した訳に差し替え、かなと漢字を日本語フォントの Noto Sans JP で表示する非公式 MOD。開発元・販売元とは関係ない。改訳には生成 AI（Claude Code）を使った。Noto Sans JP は SIL Open Font License 1.1 で提供されている（OFL-NotoSansJP.cfg）。",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "assembly": "FrontierTaleJapanese.dll",
   "entryType": "FrontierTaleJapanese.JapaneseMod",
   "files": [
     "ja_JP.overrides.json",
+    "ja_JP.hardcoded.json",
     "OFL-NotoSansJP.cfg"
   ]
 }
