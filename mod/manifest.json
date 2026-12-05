@@ -43,7 +43,7 @@
           "[h2]注意事項[/h2]",
           "[list]",
           "[*]MOD を有効にした状態で起きた不具合や翻訳の内容について、開発元・販売元に問い合わせないでください。まず MOD を外して確かめてください。",
-          "[*]改訳と用語の検査には、生成 AI（Claude Code）を使っています。誤りに気づいた場合は、下の GitHub の Issues かこのページのコメントで知らせてください。",
+          "[*]改訳と用語の検査には、生成 AI（Claude Code）を使っています。訳の誤りや不具合に気づいた場合は、このページのコメントで知らせてください。",
           "[*]C# のプログラム（DLL）を含む MOD です。ソースコードは GitHub で公開しています。",
           "[*]ゲームが更新されると、新しく追加・変更された文章は公式の訳のまま、または古い訳で表示されることがあります。",
           "[*]以前に GitHub で配っていた ja_JP.json で上書きしている場合は、Steam の「プロパティ」→「インストール済みファイル」→「ゲームファイルの整合性を確認」で公式のファイルに戻してください。",
@@ -51,10 +51,7 @@
           "[/list]",
           "",
           "[h2]フォントのライセンス[/h2]",
-          "Noto Sans JP は SIL Open Font License 1.1 で提供されています。ライセンス文は MOD に同梱した OFL-NotoSansJP.cfg にあります。",
-          "",
-          "[h2]ソースコード・不具合の報告[/h2]",
-          "[url=https://github.com/umed0025/frontiertale-4829780]https://github.com/umed0025/frontiertale-4829780[/url]"
+          "Noto Sans JP は SIL Open Font License 1.1 で提供されています。ライセンス文は MOD に同梱した OFL-NotoSansJP.cfg にあります。"
         ]
       },
       "english": {
@@ -76,11 +73,10 @@
           "[list]",
           "[*]Please do not contact the developer or publishers about issues that occur while this mod is enabled. Disable the mod first and check again.",
           "[*]Generative AI (Claude Code) was used to revise the translation and to check terminology.",
+          "[*]Please report translation errors or bugs in the comments on this page.",
           "[*]This mod contains a C# program (DLL). The source code is available on GitHub.",
           "[*]Noto Sans JP is licensed under the SIL Open Font License 1.1. The license text is included as OFL-NotoSansJP.cfg.",
-          "[/list]",
-          "",
-          "Source code and bug reports: [url=https://github.com/umed0025/frontiertale-4829780]https://github.com/umed0025/frontiertale-4829780[/url]"
+          "[/list]"
         ]
       }
     }
