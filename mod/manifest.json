@@ -4,7 +4,7 @@
   "sdkVersion": 1,
   "id": "umed0025.frontiertale-japanese",
   "title": "日本語訳修正と日本語フォント（非公式）",
-  "description": "『フロンティア物語』の誤訳や分かりづらい日本語を直す非公式 MOD です。ゲームの言語を「日本語」にすると、修正した訳と日本語フォントの Noto Sans JP が反映されます。改訳には生成 AI（Claude Code）を使っています。フォントのライセンスは SIL Open Font License 1.1 です（OFL-NotoSansJP.cfg）。",
+  "description": "『フロンティア物語』の誤訳や分かりづらい日本語を直す非公式 MOD です。ゲームの言語を「日本語」にすると、修正した訳と日本語フォントが反映されます。改訳には生成 AI（Claude Code）を使っています。フォントのライセンスは SIL Open Font License 1.1 です（OFL-NotoSansJP.cfg）。",
   "version": "1.0.1",
   "assembly": "FrontierTaleJapanese.dll",
   "entryType": "FrontierTaleJapanese.JapaneseMod",
@@ -20,7 +20,7 @@
         "title": "日本語訳修正と日本語フォント（非公式）",
         "description": [
           "簡体字中国語の原文をもとに、画面の分かりづらい表示やアイテム名の表記ゆれ、会話の不自然な言い回しを直しました。",
-          "かなと漢字を日本語に合った字形で表示するため、中国語向けの Microsoft YaHei から Noto Sans JP に差し替えています。",
+          "かなと漢字を日本語に合った字形で表示するため、中国語向けのフォントを日本語フォントに差し替えています。",
           "",
           "ゲーム内の言語を「日本語」に設定すると反映されます。",
           "",
@@ -53,7 +53,7 @@
         "title": "Frontier Tale Japanese Translation Fix & Japanese Font (Unofficial)",
         "description": [
           "This mod revises unclear menus, inconsistent item names, and awkward dialogue in Frontier Tale’s Japanese translation, based on the original Simplified Chinese.",
-          "The mod replaces the game’s Chinese font, Microsoft YaHei, with Noto Sans JP so kana and kanji display in their Japanese forms.",
+          "The mod replaces the game’s Chinese font with a Japanese font so kana and kanji display in their Japanese forms.",
           "",
           "Set the game language to Japanese to see the changes.",
           "",
